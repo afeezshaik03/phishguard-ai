@@ -6,3 +6,4 @@ phishing_site_urls.csv
 phishing_cleaned.csv
 .env
 venv/
+.DS_Store

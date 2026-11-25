@@ -107,7 +107,7 @@ if threats:
             font_color    = "#ffffff",
             margin        = dict(t=20,b=20,l=20,r=20)
         )
-        st.plotly_chart(fig_pie, use_container_width=True)
+        st.plotly_chart(fig_pie, width="stretch")
 
     # Chart 2: Risk score over time
     with col2:
@@ -132,7 +132,7 @@ if threats:
             yaxis_title   = "Risk Score (%)",
             margin        = dict(t=20,b=20,l=20,r=20)
         )
-        st.plotly_chart(fig_line, use_container_width=True)
+        st.plotly_chart(fig_line, width="stretch")
 
     # Chart 3: Hourly threat volume bar chart
     st.markdown("#### 📊 Hourly Threat Volume")
@@ -152,7 +152,7 @@ if threats:
         yaxis_title   = "Number of URLs Scanned",
         margin        = dict(t=20,b=20,l=20,r=20)
     )
-    st.plotly_chart(fig_bar, use_container_width=True)
+    st.plotly_chart(fig_bar, width="stretch")
 
     st.markdown("---")
 
@@ -223,7 +223,7 @@ if threats:
             yaxis_title   = "Feature (IOC)",
             margin        = dict(t=10,b=20,l=20,r=20)
         )
-        st.plotly_chart(fig_ioc, use_container_width=True)
+        st.plotly_chart(fig_ioc, width="stretch")
 
 else:
     st.info("🔍 No threats logged yet. Browse some websites with your Chrome Extension running to start seeing data here!")
