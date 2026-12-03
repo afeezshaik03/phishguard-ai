@@ -31,16 +31,65 @@ def after_request(response):
     return response # allows Chrome Extension to call this API
 
 # ── Load ML model on startup ──────────────────────────────
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-with open(os.path.join(BASE, "phishing_model.pkl"), "rb") as f:
-    model = pickle.load(f)
+# ── Load ML model on startup ──────────────────────────────
 
-with open(os.path.join(BASE, "feature_columns.pkl"), "rb") as f:
-    feature_columns = pickle.load(f)
+# ── Load ML model on startup ──────────────────────────────
+BASE = os.path.dirname(os.path.abspath(__file__))
 
-print("✅ Model loaded successfully")
-print(f"✅ Features: {len(feature_columns)}")
+# Model files are in the parent folder of api
+MODEL_DIR = os.path.dirname(BASE)
+
+def load_model():
+    model_path = os.path.join(MODEL_DIR, "phishing_model.pkl")
+    cols_path = os.path.join(MODEL_DIR, "feature_columns.pkl")
+
+    try:
+        with open(model_path, "rb") as f:
+            model = pickle.load(f)
+
+        with open(cols_path, "rb") as f:
+            feature_columns = pickle.load(f)
+
+        print("✅ Model loaded successfully")
+        print(f"✅ Features: {len(feature_columns)}")
+
+        return model, feature_columns
+
+    except Exception as e:
+        print(f"❌ Error loading model: {e}")
+        return None, None
+
+model, feature_columns = load_model()
+
+
+def load_model():
+    model_path = os.path.join(BASE, "phishing_model.pkl")
+    cols_path = os.path.join(BASE, "feature_columns.pkl")
+
+    if os.path.exists(model_path) and os.path.exists(cols_path):
+        try:
+            with open(model_path, "rb") as f:
+                model = pickle.load(f)
+
+            with open(cols_path, "rb") as f:
+                feature_columns = pickle.load(f)
+
+            print("✅ Model loaded successfully")
+            print(f"✅ Features: {len(feature_columns)}")
+
+            return model, feature_columns
+
+        except Exception as e:
+            print(f"⚠️ Error loading model: {e}")
+            return None, None
+
+    else:
+        print("⚠️ Model files missing!")
+        return None, None
+
+
+
 
 # ── Helper: build risk label ──────────────────────────────
 def get_risk_level(prob):
@@ -161,8 +210,14 @@ if __name__ == "__main__":
     print("\n" + "="*50)
     print("   🛡️  PhishGuard AI — Backend Server")
     print("="*50)
-    print("  ✅ ML Model     : Loaded (96.4% accuracy)")
-    print(f"  ✅ Features     : {len(feature_columns)} URL features active")
+    
+    if model is not None and feature_columns is not None:
+        print("  ✅ ML Model     : Loaded successfully")
+        print(f"  ✅ Features     : {len(feature_columns)} URL features active")
+    else:
+        print("  ❌ ML Model     : Not loaded")
+        print("  ❌ Features     : Model files are missing")
+
     print("  ✅ API Status   : Running")
     print("  ✅ Database     : Connected")
     print("  📡 Server URL   : http://localhost:5000")
