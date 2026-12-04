@@ -7,3 +7,10 @@ phishing_cleaned.csv
 .env
 venv/
 .DS_Store
+
+# Local Python environment and system files
+.venv/
+.venv311/
+__pycache__/
+.DS_Store
+**/.DS_Store

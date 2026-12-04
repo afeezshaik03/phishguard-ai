@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8080/predict";
+const API_URL = "https://phishguard-ai-production-ea5cf4ce.up.railway.app/predict";
 
 // Get current active tab
 chrome.tabs.query({ active:true, currentWindow:true }, (tabs) => {

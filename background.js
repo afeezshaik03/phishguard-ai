@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/predict";
+const API_URL = "https://phishguard-ai-production-ea5cf4ce.up.railway.app/predict";
 
 // Called every time a tab finishes loading
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {

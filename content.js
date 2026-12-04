@@ -1,4 +1,4 @@
-
+const API_URL = "https://phishguard-ai-production-ea5cf4ce.up.railway.app/predict";
 (() => {
   "use strict";
 
