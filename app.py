@@ -15,27 +15,29 @@ def after_request(response):
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
-# Safe model loading
-model = None
-feature_columns = None
-
-try:
+# Auto-train if model not found
+def load_or_train():
     model_path = os.path.join(BASE, "phishing_model.pkl")
     cols_path  = os.path.join(BASE, "feature_columns.pkl")
     
-    if os.path.exists(model_path):
-        with open(model_path, "rb") as f:
-            model = pickle.load(f)
-        with open(cols_path, "rb") as f:
-            feature_columns = pickle.load(f)
-        print("✅ Model loaded successfully")
-        print(f"✅ Features: {len(feature_columns)}")
-    else:
-        print("⚠️ Model files not found — running in demo mode")
-        print(f"⚠️ Looked in: {BASE}")
-        print(f"⚠️ Files present: {os.listdir(BASE)}")
-except Exception as e:
-    print(f"❌ Model load error: {e}")
+    if not os.path.exists(model_path):
+        print("⚙️ Model not found — training now...")
+        try:
+            import train_model
+            m, c = train_model.train()
+            if m: return m, c
+        except Exception as e:
+            print(f"Training failed: {e}")
+        return None, None
+    
+    with open(model_path, "rb") as f:
+        m = pickle.load(f)
+    with open(cols_path, "rb") as f:
+        c = pickle.load(f)
+    print(f"✅ Model loaded! Features: {len(c)}")
+    return m, c
+
+model, feature_columns = load_or_train()
 
 def get_risk_level(prob):
     if prob >= 80: return "DANGEROUS"
